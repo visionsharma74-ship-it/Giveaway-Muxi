@@ -8,17 +8,14 @@
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
-    background:
-        radial-gradient(circle at 50% 0%, #12345a 0%, transparent 38%),
-        #05070b;
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #05070b;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
 header {
@@ -27,13 +24,13 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(5,7,11,.95);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: #080b11;
+    border-bottom: 1px solid #1b2230;
 }
 
 .logo {
     font-size: 21px;
-    font-weight: 800;
+    font-weight: bold;
 }
 
 .logo span {
@@ -41,21 +38,21 @@ header {
 }
 
 button {
-    font-family: inherit;
     border: 0;
     cursor: pointer;
+    font-weight: bold;
     color: white;
-    font-weight: 700;
+    font-size: 15px;
 }
 
-.admin-button {
+.admin-btn {
     background: #168cff;
-    padding: 12px 18px;
+    padding: 12px 20px;
     border-radius: 10px;
 }
 
-.admin-button:active {
-    transform: scale(.97);
+.admin-btn:active {
+    transform: scale(.96);
 }
 
 .container {
@@ -69,8 +66,8 @@ button {
 }
 
 .hero h1 {
-    font-size: clamp(42px, 8vw, 72px);
-    margin-bottom: 14px;
+    margin: 0 0 15px;
+    font-size: clamp(42px, 9vw, 72px);
 }
 
 .hero h1 span {
@@ -78,18 +75,17 @@ button {
 }
 
 .hero p {
-    color: #8e98a8;
+    color: #8993a4;
 }
 
 .card {
-    background: rgba(15,20,29,.96);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 22px;
+    background: #0f141d;
+    border: 1px solid #1c2430;
+    border-radius: 20px;
     padding: 28px;
-    box-shadow: 0 20px 70px rgba(0,0,0,.35);
 }
 
-.top {
+.card-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -108,12 +104,10 @@ button {
 
 .gift {
     font-size: 65px;
-    margin-bottom: 15px;
 }
 
 .empty p {
     color: #8993a4;
-    margin-top: 8px;
 }
 
 .giveaway {
@@ -121,20 +115,20 @@ button {
 }
 
 .prize {
-    padding: 35px;
     text-align: center;
-    background: #090d14;
-    border-radius: 17px;
+    background: #080c12;
+    padding: 35px;
+    border-radius: 16px;
 }
 
 .prize-icon {
-    font-size: 65px;
+    font-size: 60px;
 }
 
 .prize-name {
     font-size: 30px;
-    font-weight: 800;
-    margin: 15px 0 8px;
+    font-weight: bold;
+    margin: 12px 0;
 }
 
 .muted {
@@ -143,21 +137,21 @@ button {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     margin-top: 15px;
 }
 
 .stat {
-    background: #090d14;
-    padding: 17px;
-    border-radius: 13px;
     text-align: center;
+    background: #080c12;
+    padding: 18px;
+    border-radius: 12px;
 }
 
 .stat strong {
     display: block;
-    font-size: 22px;
+    font-size: 23px;
     margin-bottom: 5px;
 }
 
@@ -168,16 +162,16 @@ button {
 
 .timer {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-top: 15px;
 }
 
 .time {
-    background: #090d14;
-    border-radius: 13px;
-    padding: 15px;
+    background: #080c12;
     text-align: center;
+    padding: 15px;
+    border-radius: 12px;
 }
 
 .time strong {
@@ -190,21 +184,21 @@ button {
     font-size: 11px;
 }
 
-.join-box {
-    margin-top: 18px;
+.join {
+    background: #080c12;
     padding: 20px;
-    background: #090d14;
-    border-radius: 15px;
+    margin-top: 18px;
+    border-radius: 14px;
 }
 
 input {
     width: 100%;
-    margin-top: 10px;
     padding: 14px;
-    border-radius: 10px;
-    border: 1px solid #272e3a;
+    margin-top: 10px;
     background: #05070b;
     color: white;
+    border: 1px solid #293241;
+    border-radius: 9px;
     outline: none;
     font-size: 15px;
 }
@@ -215,17 +209,13 @@ input:focus {
 
 .primary {
     width: 100%;
-    margin-top: 12px;
     padding: 14px;
-    border-radius: 10px;
+    margin-top: 12px;
+    border-radius: 9px;
     background: #168cff;
 }
 
-.primary:active {
-    transform: scale(.99);
-}
-
-.red {
+.danger {
     background: #d9364f;
 }
 
@@ -242,75 +232,58 @@ input:focus {
 .modal {
     display: none;
     position: fixed;
-    inset: 0;
     z-index: 9999;
+    inset: 0;
     background: rgba(0,0,0,.82);
     align-items: center;
     justify-content: center;
     padding: 20px;
 }
 
-.modal.show {
+.modal.open {
     display: flex;
 }
 
 .modal-box {
-    width: min(480px,100%);
+    width: min(450px, 100%);
     background: #111720;
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 20px;
+    border: 1px solid #293241;
+    border-radius: 18px;
     padding: 25px;
 }
 
-.modal-header {
+.modal-head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     margin-bottom: 20px;
 }
 
-.close-button {
+.close {
     width: 38px;
     height: 38px;
-    border-radius: 9px;
-    background: #242b36;
-    font-size: 21px;
-}
-
-.field {
-    margin-bottom: 15px;
-}
-
-.field label {
-    display: block;
-    margin-bottom: 7px;
-    color: #c6ccd6;
-    font-size: 13px;
-    font-weight: bold;
+    background: #252d39;
+    border-radius: 8px;
+    font-size: 20px;
 }
 
 footer {
     text-align: center;
-    color: #5f6979;
+    color: #596475;
     padding: 40px 20px;
-    font-size: 12px;
 }
 
 @media(max-width:600px) {
-    header {
-        padding: 0 4%;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
     .stats {
         grid-template-columns: 1fr;
     }
 
     .timer {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 18px;
     }
 }
 </style>
@@ -323,10 +296,12 @@ footer {
         🎁 Giveaway <span>Muxi</span>
     </div>
 
-    <button id="adminButton" class="admin-button" type="button">
+    <!-- Admin button -->
+    <button id="adminBtn" class="admin-btn" type="button">
         Admin
     </button>
 </header>
+
 
 <main class="container">
 
@@ -335,18 +310,21 @@ footer {
         <p>Free giveaways. No selling. Just prizes and winners.</p>
     </section>
 
+
     <section class="card">
 
-        <div class="top">
+        <div class="card-title">
             <h2>Current Giveaway</h2>
             <div class="online">● ONLINE</div>
         </div>
 
-        <div id="noGiveaway" class="empty">
+
+        <div id="emptyState" class="empty">
             <div class="gift">🎁</div>
             <h2>No giveaway right now</h2>
-            <p>There is currently no active giveaway. Check back later!</p>
+            <p>There is currently no active giveaway.</p>
         </div>
+
 
         <div id="giveaway" class="giveaway">
 
@@ -362,15 +340,16 @@ footer {
                 </div>
             </div>
 
+
             <div class="stats">
 
                 <div class="stat">
-                    <strong id="winnerCount">1</strong>
+                    <strong id="winnerNumber">1</strong>
                     <span>WINNERS</span>
                 </div>
 
                 <div class="stat">
-                    <strong id="entryCount">0</strong>
+                    <strong id="entryNumber">0</strong>
                     <span>ENTRIES</span>
                 </div>
 
@@ -380,6 +359,7 @@ footer {
                 </div>
 
             </div>
+
 
             <div class="timer">
 
@@ -405,19 +385,19 @@ footer {
 
             </div>
 
-            <div class="join-box">
+
+            <div class="join">
 
                 <h3>Join Giveaway</h3>
 
-                <p class="muted" style="margin-top:6px;">
-                    You can only use one Roblox username on this browser.
+                <p class="muted">
+                    One username per browser.
                 </p>
 
                 <input
                     id="username"
                     maxlength="20"
                     placeholder="Roblox username"
-                    autocomplete="off"
                 >
 
                 <button
@@ -429,7 +409,7 @@ footer {
                 </button>
 
                 <button
-                    id="joinButton"
+                    id="joinBtn"
                     class="primary"
                     type="button"
                     style="display:none;"
@@ -437,14 +417,17 @@ footer {
                     🎉 Enter Giveaway
                 </button>
 
-                <div id="usernameMessage" class="message"></div>
-                <div id="joinMessage" class="message"></div>
+                <div id="usernameMsg" class="message"></div>
+                <div id="joinMsg" class="message"></div>
 
             </div>
+
         </div>
+
     </section>
 
 </main>
+
 
 <footer>
     Giveaway Muxi © 2026
@@ -453,16 +436,16 @@ footer {
 
 <!-- PASSWORD MODAL -->
 
-<div id="loginModal" class="modal">
+<div id="passwordModal" class="modal">
 
     <div class="modal-box">
 
-        <div class="modal-header">
+        <div class="modal-head">
             <h2>🔐 Admin Access</h2>
 
             <button
-                id="closeLogin"
-                class="close-button"
+                id="closePassword"
+                class="close"
                 type="button"
             >
                 ×
@@ -473,28 +456,22 @@ footer {
             Enter the administrator password.
         </p>
 
-        <div class="field">
-
-            <label>Password</label>
-
-            <input
-                id="password"
-                type="password"
-                placeholder="Admin password"
-                autocomplete="off"
-            >
-
-        </div>
+        <input
+            id="adminPassword"
+            type="password"
+            placeholder="Password"
+            autocomplete="off"
+        >
 
         <button
-            id="unlockButton"
+            id="unlockBtn"
             class="primary"
             type="button"
         >
             Unlock Admin
         </button>
 
-        <div id="passwordMessage" class="message"></div>
+        <div id="passwordMsg" class="message"></div>
 
     </div>
 
@@ -503,78 +480,74 @@ footer {
 
 <!-- ADMIN PANEL -->
 
-<div id="adminPanel" class="modal">
+<div id="adminModal" class="modal">
 
     <div class="modal-box">
 
-        <div class="modal-header">
-
+        <div class="modal-head">
             <h2>🎁 Host Giveaway</h2>
 
             <button
                 id="closeAdmin"
-                class="close-button"
+                class="close"
                 type="button"
             >
                 ×
             </button>
-
         </div>
 
-        <div class="field">
 
-            <label>Item / Prize Name</label>
+        <label>Prize / Item Name</label>
 
-            <input
-                id="item"
-                placeholder="Example: 1000 Robux"
-            >
+        <input
+            id="itemName"
+            placeholder="Example: 1000 Robux"
+        >
 
-        </div>
 
-        <div class="field">
+        <label style="display:block;margin-top:15px;">
+            Number of Winners
+        </label>
 
-            <label>Number of Winners</label>
+        <input
+            id="winnerCountInput"
+            type="number"
+            min="1"
+            value="1"
+        >
 
-            <input
-                id="winners"
-                type="number"
-                min="1"
-                value="1"
-            >
 
-        </div>
+        <label style="display:block;margin-top:15px;">
+            Duration in Hours
+        </label>
 
-        <div class="field">
+        <input
+            id="durationInput"
+            type="number"
+            min="1"
+            value="24"
+        >
 
-            <label>Duration in Hours</label>
-
-            <input
-                id="duration"
-                type="number"
-                min="1"
-                value="24"
-            >
-
-        </div>
 
         <button
-            id="createButton"
+            id="createBtn"
             class="primary"
             type="button"
         >
             🎁 Create Giveaway
         </button>
 
+
         <button
-            id="endButton"
-            class="primary red"
+            id="endBtn"
+            class="primary danger"
             type="button"
         >
             End Giveaway
         </button>
 
-        <div id="adminMessage" class="message"></div>
+
+        <div id="adminMsg" class="message"></div>
 
     </div>
 
@@ -582,203 +555,205 @@ footer {
 
 
 <script>
-"use strict";
-
 /*
 =========================================================
 GIVEAWAY MUXI
-GitHub Pages compatible version
+GitHub Pages version
 =========================================================
-*/
-
-/*
-IMPORTANT:
-This password is NOT secure for a public production site
-because it is stored in the HTML/JavaScript.
-
-Use Firebase Authentication for real admin security.
 */
 
 const ADMIN_PASSWORD = "Visionop04";
 
-const GIVEAWAY_KEY = "muxi_giveaway";
+const GIVEAWAY_KEY = "muxi_giveaway_data";
 const USERNAME_KEY = "muxi_username";
 
-let giveawayData = null;
-let countdownInterval = null;
+let giveaway = null;
+let timer = null;
 
 
-/* =====================================================
-   GET ELEMENTS
-===================================================== */
+/* -------------------------------------------------------
+   ELEMENTS
+------------------------------------------------------- */
 
-const adminButton =
-    document.getElementById("adminButton");
+const adminBtn =
+    document.getElementById("adminBtn");
 
-const loginModal =
-    document.getElementById("loginModal");
+const passwordModal =
+    document.getElementById("passwordModal");
 
-const adminPanel =
-    document.getElementById("adminPanel");
+const adminModal =
+    document.getElementById("adminModal");
 
-const closeLogin =
-    document.getElementById("closeLogin");
+const closePassword =
+    document.getElementById("closePassword");
 
 const closeAdmin =
     document.getElementById("closeAdmin");
 
-const unlockButton =
-    document.getElementById("unlockButton");
+const unlockBtn =
+    document.getElementById("unlockBtn");
 
-const passwordInput =
-    document.getElementById("password");
+const adminPassword =
+    document.getElementById("adminPassword");
 
-const passwordMessage =
-    document.getElementById("passwordMessage");
-
-const createButton =
-    document.getElementById("createButton");
-
-const endButton =
-    document.getElementById("endButton");
-
-const saveUsernameButton =
-    document.getElementById("saveUsername");
-
-const joinButton =
-    document.getElementById("joinButton");
+const passwordMsg =
+    document.getElementById("passwordMsg");
 
 
-/* =====================================================
-   ADMIN LOGIN
-===================================================== */
+/* -------------------------------------------------------
+   ADMIN BUTTON
+------------------------------------------------------- */
 
-adminButton.addEventListener("click", function () {
+adminBtn.addEventListener("click", function () {
 
-    loginModal.classList.add("show");
+    passwordModal.classList.add("open");
 
-    passwordInput.value = "";
+    passwordMsg.textContent = "";
 
-    passwordMessage.textContent = "";
+    adminPassword.value = "";
 
     setTimeout(function () {
-        passwordInput.focus();
+        adminPassword.focus();
     }, 100);
 
 });
 
 
-closeLogin.addEventListener("click", function () {
+/* -------------------------------------------------------
+   CLOSE PASSWORD
+------------------------------------------------------- */
 
-    loginModal.classList.remove("show");
+closePassword.addEventListener("click", function () {
+
+    passwordModal.classList.remove("open");
 
 });
 
 
-unlockButton.addEventListener("click", checkPassword);
+/* -------------------------------------------------------
+   UNLOCK
+------------------------------------------------------- */
+
+unlockBtn.addEventListener("click", unlockAdmin);
 
 
-passwordInput.addEventListener("keydown", function (event) {
+adminPassword.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
-        checkPassword();
+        unlockAdmin();
     }
 
 });
 
 
-function checkPassword() {
+function unlockAdmin() {
 
-    const password = passwordInput.value;
+    if (adminPassword.value === ADMIN_PASSWORD) {
 
-    if (password === ADMIN_PASSWORD) {
+        passwordMsg.className = "message";
 
-        passwordMessage.className = "message";
-
-        passwordMessage.textContent = "Access granted!";
+        passwordMsg.textContent =
+            "Access granted!";
 
         setTimeout(function () {
 
-            loginModal.classList.remove("show");
+            passwordModal.classList.remove("open");
 
-            adminPanel.classList.add("show");
+            adminModal.classList.add("open");
 
-        }, 300);
+        }, 250);
 
     } else {
 
-        passwordMessage.className = "message error";
+        passwordMsg.className =
+            "message error";
 
-        passwordMessage.textContent = "Wrong password.";
+        passwordMsg.textContent =
+            "Incorrect password.";
 
-        passwordInput.value = "";
+        adminPassword.value = "";
 
-        passwordInput.focus();
+        adminPassword.focus();
 
     }
+
 }
 
 
-/* =====================================================
+/* -------------------------------------------------------
    CLOSE ADMIN
-===================================================== */
+------------------------------------------------------- */
 
 closeAdmin.addEventListener("click", function () {
 
-    adminPanel.classList.remove("show");
+    adminModal.classList.remove("open");
 
 });
 
 
-/* =====================================================
+/* -------------------------------------------------------
    CREATE GIVEAWAY
-===================================================== */
+------------------------------------------------------- */
 
-createButton.addEventListener("click", function () {
+document.getElementById("createBtn")
+    .addEventListener("click", createGiveaway);
 
-    const item =
-        document.getElementById("item").value.trim();
+
+function createGiveaway() {
+
+    const prize =
+        document.getElementById("itemName")
+            .value.trim();
 
     const winners =
-        Number(document.getElementById("winners").value);
+        Number(
+            document.getElementById("winnerCountInput")
+                .value
+        );
 
-    const duration =
-        Number(document.getElementById("duration").value);
+    const hours =
+        Number(
+            document.getElementById("durationInput")
+                .value
+        );
 
-    const message =
-        document.getElementById("adminMessage");
-
-
-    if (!item) {
-
-        message.className = "message error";
-        message.textContent = "Enter a prize name.";
-
-        return;
-    }
+    const msg =
+        document.getElementById("adminMsg");
 
 
-    if (!Number.isInteger(winners) || winners < 1) {
+    if (!prize) {
 
-        message.className = "message error";
-        message.textContent = "Winner count must be at least 1.";
+        msg.className = "message error";
+        msg.textContent =
+            "Enter the prize name.";
 
         return;
     }
 
 
-    if (!Number.isFinite(duration) || duration < 1) {
+    if (winners < 1) {
 
-        message.className = "message error";
-        message.textContent = "Duration must be at least 1 hour.";
+        msg.className = "message error";
+        msg.textContent =
+            "Winner count must be at least 1.";
 
         return;
     }
 
 
-    giveawayData = {
+    if (hours < 1) {
 
-        prize: item,
+        msg.className = "message error";
+        msg.textContent =
+            "Duration must be at least 1 hour.";
+
+        return;
+    }
+
+
+    giveaway = {
+
+        prize: prize,
 
         winners: winners,
 
@@ -786,81 +761,61 @@ createButton.addEventListener("click", function () {
 
         endTime:
             Date.now() +
-            duration * 60 * 60 * 1000
+            hours * 60 * 60 * 1000
 
     };
 
 
     saveGiveaway();
 
-    renderGiveaway();
+    displayGiveaway();
 
 
-    message.className = "message";
+    msg.className = "message";
 
-    message.textContent = "Giveaway created successfully!";
-
-});
-
-
-/* =====================================================
-   END GIVEAWAY
-===================================================== */
-
-endButton.addEventListener("click", function () {
-
-    if (!giveawayData) {
-
-        document.getElementById("adminMessage")
-            .textContent = "No active giveaway.";
-
-        return;
-    }
-
-
-    if (!confirm("End the current giveaway?")) {
-        return;
-    }
-
-
-    giveawayData = null;
-
-    localStorage.removeItem(GIVEAWAY_KEY);
-
-    renderGiveaway();
-
-
-    document.getElementById("adminMessage")
-        .textContent = "Giveaway ended.";
-
-});
-
-
-/* =====================================================
-   SAVE GIVEAWAY
-===================================================== */
-
-function saveGiveaway() {
-
-    if (!giveawayData) {
-
-        localStorage.removeItem(GIVEAWAY_KEY);
-
-        return;
-    }
-
-
-    localStorage.setItem(
-        GIVEAWAY_KEY,
-        JSON.stringify(giveawayData)
-    );
+    msg.textContent =
+        "Giveaway created!";
 
 }
 
 
-/* =====================================================
-   LOAD GIVEAWAY
-===================================================== */
+/* -------------------------------------------------------
+   END GIVEAWAY
+------------------------------------------------------- */
+
+document.getElementById("endBtn")
+    .addEventListener("click", function () {
+
+        giveaway = null;
+
+        localStorage.removeItem(GIVEAWAY_KEY);
+
+        if (timer) {
+            clearInterval(timer);
+        }
+
+        displayGiveaway();
+
+        document.getElementById("adminMsg")
+            .textContent =
+            "Giveaway ended.";
+
+    });
+
+
+/* -------------------------------------------------------
+   STORAGE
+------------------------------------------------------- */
+
+function saveGiveaway() {
+
+    localStorage.setItem(
+        GIVEAWAY_KEY,
+        JSON.stringify(giveaway)
+    );
+
+}
+
 
 function loadGiveaway() {
 
@@ -870,9 +825,7 @@ function loadGiveaway() {
 
     if (!saved) {
 
-        giveawayData = null;
-
-        renderGiveaway();
+        displayGiveaway();
 
         return;
     }
@@ -880,11 +833,11 @@ function loadGiveaway() {
 
     try {
 
-        giveawayData = JSON.parse(saved);
+        giveaway = JSON.parse(saved);
 
     } catch (error) {
 
-        giveawayData = null;
+        giveaway = null;
 
         localStorage.removeItem(GIVEAWAY_KEY);
 
@@ -892,44 +845,40 @@ function loadGiveaway() {
 
 
     if (
-        giveawayData &&
-        Date.now() >= giveawayData.endTime
+        giveaway &&
+        Date.now() >= giveaway.endTime
     ) {
 
-        giveawayData = null;
+        giveaway = null;
 
         localStorage.removeItem(GIVEAWAY_KEY);
 
     }
 
 
-    renderGiveaway();
+    displayGiveaway();
 
 }
 
 
-/* =====================================================
-   RENDER GIVEAWAY
-===================================================== */
+/* -------------------------------------------------------
+   DISPLAY GIVEAWAY
+------------------------------------------------------- */
 
-function renderGiveaway() {
+function displayGiveaway() {
 
     const empty =
-        document.getElementById("noGiveaway");
+        document.getElementById("emptyState");
 
-    const giveaway =
+    const active =
         document.getElementById("giveaway");
 
 
-    if (!giveawayData) {
+    if (!giveaway) {
 
         empty.style.display = "block";
 
-        giveaway.style.display = "none";
-
-        if (countdownInterval) {
-            clearInterval(countdownInterval);
-        }
+        active.style.display = "none";
 
         return;
     }
@@ -937,99 +886,99 @@ function renderGiveaway() {
 
     empty.style.display = "none";
 
-    giveaway.style.display = "block";
+    active.style.display = "block";
 
 
     document.getElementById("prizeName")
-        .textContent = giveawayData.prize;
+        .textContent =
+        giveaway.prize;
 
 
-    document.getElementById("winnerCount")
-        .textContent = giveawayData.winners;
+    document.getElementById("winnerNumber")
+        .textContent =
+        giveaway.winners;
 
 
-    document.getElementById("entryCount")
-        .textContent = giveawayData.entries.length;
+    document.getElementById("entryNumber")
+        .textContent =
+        giveaway.entries.length;
 
 
-    updateUsernameUI();
+    updateUsername();
 
-    startCountdown();
+    startTimer();
 
 }
 
 
-/* =====================================================
-   COUNTDOWN
-===================================================== */
+/* -------------------------------------------------------
+   TIMER
+------------------------------------------------------- */
 
-function startCountdown() {
+function startTimer() {
 
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
+    if (timer) {
+        clearInterval(timer);
     }
 
 
     function update() {
 
-        if (!giveawayData) {
+        if (!giveaway) {
             return;
         }
 
 
         const remaining =
-            giveawayData.endTime - Date.now();
+            giveaway.endTime - Date.now();
 
 
         if (remaining <= 0) {
 
-            giveawayData = null;
+            giveaway = null;
 
             localStorage.removeItem(GIVEAWAY_KEY);
 
-            clearInterval(countdownInterval);
+            clearInterval(timer);
 
-            renderGiveaway();
+            displayGiveaway();
 
             return;
         }
 
 
-        const totalSeconds =
+        const total =
             Math.floor(remaining / 1000);
 
 
         const days =
-            Math.floor(totalSeconds / 86400);
+            Math.floor(total / 86400);
 
         const hours =
             Math.floor(
-                (totalSeconds % 86400) / 3600
+                (total % 86400) / 3600
             );
 
         const minutes =
             Math.floor(
-                (totalSeconds % 3600) / 60
+                (total % 3600) / 60
             );
 
         const seconds =
-            totalSeconds % 60;
+            total % 60;
 
 
         document.getElementById("days")
             .textContent =
             String(days).padStart(2, "0");
 
-
         document.getElementById("hours")
             .textContent =
             String(hours).padStart(2, "0");
 
-
         document.getElementById("minutes")
             .textContent =
             String(minutes).padStart(2, "0");
-
 
         document.getElementById("seconds")
             .textContent =
@@ -1040,20 +989,17 @@ function startCountdown() {
 
     update();
 
-    countdownInterval =
-        setInterval(update, 1000);
+    timer = setInterval(update, 1000);
 
 }
 
 
-/* =====================================================
+/* -------------------------------------------------------
    USERNAME
-===================================================== */
+------------------------------------------------------- */
 
-saveUsernameButton.addEventListener(
-    "click",
-    saveUsername
-);
+document.getElementById("saveUsername")
+    .addEventListener("click", saveUsername);
 
 
 function saveUsername() {
@@ -1061,8 +1007,8 @@ function saveUsername() {
     const input =
         document.getElementById("username");
 
-    const message =
-        document.getElementById("usernameMessage");
+    const msg =
+        document.getElementById("usernameMsg");
 
     const username =
         input.value.trim();
@@ -1070,20 +1016,11 @@ function saveUsername() {
 
     if (!username) {
 
-        message.className = "message error";
+        msg.className =
+            "message error";
 
-        message.textContent =
+        msg.textContent =
             "Enter your Roblox username.";
-
-        return;
-    }
-
-
-    if (username.length < 3) {
-        message.className = "message error";
-
-        message.textContent =
-            "Username is too short.";
 
         return;
     }
@@ -1097,27 +1034,125 @@ function saveUsername() {
 
     input.disabled = true;
 
-    saveUsernameButton.style.display = "none";
+    document.getElementById("saveUsername")
+        .style.display = "none";
 
 
-    message.className = "message";
+    msg.className = "message";
 
-    message.textContent =
-        "Username saved: " + username;
+    msg.textContent =
+        "Username saved!";
 
 
-    updateUsernameUI();
+    updateUsername();
 
 }
 
 
-/* =====================================================
+/* -------------------------------------------------------
    UPDATE USERNAME
-===================================================== */
+------------------------------------------------------- */
 
-function updateUsernameUI() {
+function updateUsername() {
+
+    const username =
+        localStorage.getItem(USERNAME_KEY);
 
     const input =
         document.getElementById("username");
 
-    const savedU
+
+    if (!username) {
+        return;
+    }
+
+
+    input.value = username;
+
+    input.disabled = true;
+
+    document.getElementById("saveUsername")
+        .style.display = "none";
+
+
+    if (!giveaway) {
+        return;
+    }
+
+
+    const normalized =
+        username.toLowerCase();
+
+
+    if (
+        giveaway.entries.includes(normalized)
+    ) {
+
+        document.getElementById("joinBtn")
+            .style.display = "none";
+
+        document.getElementById("joinMsg")
+            .textContent =
+            "You already entered.";
+
+    } else {
+
+        document.getElementById("joinBtn")
+            .style.display = "block";
+
+        document.getElementById("joinMsg")
+            .textContent = "";
+
+    }
+
+}
+
+
+/* -------------------------------------------------------
+   JOIN
+------------------------------------------------------- */
+
+document.getElementById("joinBtn")
+    .addEventListener("click", function () {
+
+        if (!giveaway) {
+            return;
+        }
+
+
+        const username =
+            localStorage.getItem(USERNAME_KEY);
+
+
+        if (!username) {
+            return;
+        }
+
+
+        const normalized =
+            username.toLowerCase();
+
+
+        if (
+            giveaway.entries.includes(normalized)
+        ) {
+            return;
+        }
+
+
+        giveaway.entries.push(normalized);
+
+        saveGiveaway();
+
+
+        document.getElementById("entryNumber")
+            .textContent =
+            giveaway.entries.length;
+
+
+        document.getElementById("joinBtn")
+            .style.display = "none";
+
+
+        document.getElementById("joinMsg")
+            .textContent =
