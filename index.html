@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giveaway Mixu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #102b4d 0%, transparent 35%),
+        #05070b;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    height: 70px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(5,7,11,.9);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #168cff;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+}
+
+.admin-button {
+    background: #168cff;
+    padding: 11px 18px;
+    border-radius: 10px;
+}
+
+.admin-button:hover {
+    background: #0876d8;
+}
+
+.container {
+    width: min(950px, 92%);
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 70px 10px 45px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 72px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #168cff;
+}
+
+.hero p {
+    color: #8e98a8;
+}
+
+.card {
+    background: rgba(15,20,29,.95);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.35);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.online {
+    color: #55e5a0;
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.gift {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.empty p {
+    color: #8993a4;
+    margin-top: 8px;
+}
+
+.giveaway {
+    display: none;
+}
+
+.prize {
+    padding: 35px;
+    text-align: center;
+    background: #090d14;
+    border-radius: 17px;
+}
+
+.prize-icon {
+    font-size: 65px;
+}
+
+.prize-name {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 15px 0 8px;
+}
+
+.muted {
+    color: #8993a4;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.stat {
+    background: #090d14;
+    padding: 17px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    color: #8993a4;
+    font-size: 12px;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.time {
+    background: #090d14;
+    border-radius: 13px;
+    padding: 15px;
+    text-align: center;
+}
+
+.time strong {
+    display: block;
+    font-size: 25px;
+}
+
+.time span {
+    color: #8993a4;
+    font-size: 11px;
+}
+
+.join-box {
+    margin-top: 18px;
+    padding: 20px;
+    background: #090d14;
+    border-radius: 15px;
+}
+
+input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #272e3a;
+    background: #05070b;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #168cff;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #168cff;
+}
+
+.primary:hover {
+    background: #0876d8;
+}
+
+.red {
+    background: #d9364f;
+}
+
+.red:hover {
+    background: #b92b40;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #55e5a0;
+}
+
+.error {
+    color: #ff687a;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(480px,100%);
+    background: #111720;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #242b36;
+    font-size: 20px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #c6ccd6;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #5f6979;
+    padding: 40px 20px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+
+    header {
+        padding: 0 4%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .timer {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🎁 Giveaway <span>Mixu</span>
+    </div>
+
+    <!-- SIMPLE ONCLICK BUTTON -->
+    <button
+        class="admin-button"
+        onclick="openAdminLogin()"
+    >
+        Admin
+    </button>
+
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <h1>
+            Giveaway <span>Mixu</span>
+        </h1>
+
+        <p>
+            Free giveaways. No selling. Just prizes and winners.
+        </p>
+
+    </section>
+
+
+    <section class="card">
+
+        <div class="top">
+
+            <h2>Current Giveaway</h2>
+
+            <div class="online">
+                ● ONLINE
+            </div>
+
+        </div>
+
+
+        <!-- NO GIVEAWAY -->
+
+        <div id="noGiveaway" class="empty">
+
+            <div class="gift">
+                🎁
+            </div>
+
+            <h2>
+                No giveaway right now
+            </h2>
+
+            <p>
+                There is currently no active giveaway.
+                Check back later!
+            </p>
+
+        </div>
+
+
+        <!-- GIVEAWAY -->
+
+        <div id="giveaway" class="giveaway">
+
+            <div class="prize">
+
+                <div class="prize-icon">
+                    🎁
+                </div>
+
+                <div
+                    id="prizeName"
+                    class="prize-name"
+                >
+                    Mystery Prize
+                </div>
+
+                <div class="muted">
+                    Free giveaway
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <strong id="winnerCount">
+                        1
+                    </strong>
+
+                    <span>
+                        WINNERS
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong id="entryCount">
+                        0
+                    </strong>
+
+                    <span>
+                        ENTRIES
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>
+                        FREE
+                    </strong>
+
+                    <span>
+                        ENTRY
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timer">
+
+                <div class="time">
+                    <strong id="days">00</strong>
+                    <span>DAYS</span>
+                </div>
+
+                <div class="time">
+                    <strong id="hours">00</strong>
+                    <span>HOURS</span>
+                </div>
+
+                <div class="time">
+                    <strong id="minutes">00</strong>
+                    <span>MINUTES</span>
+                </div>
+
+                <div class="time">
+                    <strong id="seconds">00</strong>
+                    <span>SECONDS</span>
+                </div>
+
+            </div>
+
+
+            <div class="join-box">
+
+                <h3>
+                    Join Giveaway
+                </h3>
+
+                <p
+                    class="muted"
+                    style="margin-top:6px;"
+                >
+                    You can only use one Roblox username
+                    on this browser.
+                </p>
+
+
+                <input
+                    id="username"
+                    maxlength="20"
+                    placeholder="Roblox username"
+                >
+
+
+                <button
+                    id="saveUsername"
+                    class="primary"
+                    onclick="saveUsername()"
+                >
+                    Save Username
+                </button>
+
+
+                <button
+                    id="joinButton"
+                    class="primary"
+                    style="display:none;"
+                    onclick="joinGiveaway()"
+                >
+                    🎉 Enter Giveaway
+                </button>
+
+
+                <div
+                    id="usernameMessage"
+                    class="message"
+                ></div>
+
+
+                <div
+                    id="joinMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Giveaway Mixu © 2026
+</footer>
+
+
+<!-- ADMIN PASSWORD -->
+
+<div
+    id="loginModal"
+    class="modal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                🔐 Admin Access
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeAdminLogin()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <p class="muted">
+            Enter the administrator password.
+        </p>
+
+
+        <div class="field">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Admin password"
+                onkeydown="passwordEnter(event)"
+            >
+
+        </div>
+
+
+        <button
+            class="primary"
+            onclick="checkPassword()"
+        >
+            Unlock Admin
+        </button>
+
+
+        <div
+            id="passwordMessage"
+            class="message"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+
+<div
+    id="adminPanel"
+    class="modal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                🎁 Host Giveaway
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeAdminPanel()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Item / Prize Name
+            </label>
+
+            <input
+                id="item"
+                placeholder="Example: 1000 Robux"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Number of Winners
+            </label>
+
+            <input
+                id="winners"
+                type="number"
+                min="1"
+                value="1"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Duration in Hours
+            </label>
+
+            <input
+                id="duration"
+                type="number"
+                min="1"
+                value="24"
+            >
+
+        </div>
+
+
+        <button
+            class="primary"
+            onclick="createGiveaway()"
+        >
+            🎁 Create Giveaway
+        </button>
+
+
+        <button
+            class="primary red"
+            onclick="endGiveaway()"
+        >
+            End Giveaway
+        </button>
+
+
+        <div
+            id="adminMessage"
+            class="message"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   GIVEAWAY MIXU
+   ===================================================== */
+
+
+/* ADMIN PASSWORD */
+
+var ADMIN_PASSWORD = "Visionop04";
+
+
+/* STORAGE */
+
+var GIVEAWAY_STORAGE =
+    "giveaway_mixu_giveaway";
+
+var USERNAME_STORAGE =
+    "giveaway_mixu_username";
+
+
+/* CURRENT GIVEAWAY */
+
+var currentGiveaway = null;
+
+var countdownTimer = null;
+
+
+/* =====================================================
+   OPEN ADMIN LOGIN
+   ===================================================== */
+
+function openAdminLogin() {
+
+    document
+        .getElementById("loginModal")
+        .classList.add("show");
+
+    document
+        .getElementById("password")
+        .focus();
+}
+
+
+/* =====================================================
+   CLOSE ADMIN LOGIN
+   ===================================================== */
+
+function closeAdminLogin() {
+
+    document
+        .getElementById("loginModal")
+        .classList.remove("show");
+
+    document
+        .getElementById("password")
+        .value = "";
+
+    document
+        .getElementById("passwordMessage")
+        .textContent = "";
+}
+
+
+/* =====================================================
+   PASSWORD ENTER KEY
+   ===================================================== */
+
+function passwordEnter(event) {
+
+    if (event.key === "Enter") {
+
+        checkPassword();
+
+    }
+
+}
+
+
+/* =====================================================
+   CHECK PASSWORD
+   ===================================================== */
+
+function checkPassword() {
+
+    var password =
+        document
+            .getElementById("password")
+            .value;
+
+    var message =
+        document
+            .getElementById("passwordMessage");
+
+
+    if (password === ADMIN_PASSWORD) {
+
+        message.className =
+            "message";
+
+        message.textContent =
+            "Access granted!";
+
+
+        setTimeout(function() {
+
+            closeAdminLogin();
+
+            document
+                .getElementById("adminPanel")
+                .classList.add("show");
+
+        }, 300);
+
+
+    } else {
+
+        message.className =
+            "message error";
+
+        message.textContent =
+            "Wrong password.";
+
+        document
+            .getElementById("password")
+            .value = "";
+
+    }
+
+}
+
+
+/* =====================================================
+   CLOSE ADMIN PANEL
+   ===================================================== */
+
+function closeAdminPanel() {
+
+    document
+        .getElementById("adminPanel")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   CREATE GIVEAWAY
+   ===================================================== */
+
+function createGiveaway() {
+
+    var item =
+        document
+            .getElementById("item")
+            .value
+            .trim();
+
+
+    var winners =
+        Number(
+            document
+                .getElementById("winners")
+                .value
+        );
+
+
+    var duration =
+        Number(
+            document
+                .getElementById("duration")
+                .value
+        );
+
+
+    var message =
+        document
+            .getElementById("adminMessage");
+
+
+    if (!item) {
+
+        message.className =
+            "message error";
+
+        message.textContent =
+            "Please enter a prize.";
+
+        return;
+
+    }
+
+
+    if (winners < 1) {
+
+        message.className =
+            "message error";
+
+        message.textContent =
+            "Winner count must be at least 1.";
+
+        return;
+
+    }
+
+
+    if (duration < 1) {
+
+        message.className =
+            "message error";
+
+        message.textContent =
+            "Duration must be at least 1 hour.";
+
+        return;
+
+    }
+
+
+    currentGiveaway = {
+
+        prize: item,
+
+        winners: winners,
+
+        entries: [],
+
+        endTime:
+            Date.now()
+            +
+            duration * 60 * 60 * 1000
+
+    };
+
+
+    localStorage.setItem(
+        GIVEAWAY_STORAGE,
+        JSON.stringify(currentGiveaway)
+    );
+
+
+    message.className =
+        "message";
+
+    message.textContent =
+        "Giveaway created!";
+
+
+    showGiveaway();
+
+}
+
+
+/* =====================================================
+   SHOW GIVEAWAY
+   ===================================================== */
+
+function showGiveaway() {
+
+    if (!currentGiveaway) {
+
+        document
+            .getElementById("noGiveaway")
+            .style.display = "block";
+
+        document
+            .getElementById("giveaway")
+            .style.display = "none";
+
+        return;
+
+    }
+
+
+    if (
+        Date.now() >=
+        currentGiveaway.endTime
+    ) {
+
+        endGiveaway();
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("noGiveaway")
+        .style.display = "none";
+
+
+    document
+        .getElementById("giveaway")
+        .style.display = "block";
+
+
+    document
+        .getElementById("prizeName")
+        .textContent =
+        currentGiveaway.prize;
+
+
+    document
+        .getElementById("winnerCount")
+        .textContent =
+        currentGiveaway.winners;
+
+
+    document
+        .getElementById("entryCount")
+        .textContent =
+        currentGiveaway.entries.length;
+
+
+    updateUsernameUI();
+
+    startCountdown();
+
+}
+
+
+/* =====================================================
+   COUNTDOWN
+   ===================================================== */
+
+function startCountdown() {
+
+    if (countdownTimer) {
+
+        clearInterval(countdownTimer);
+
+    }
+
+
+    function update() {
+
+        if (!currentGiveaway) {
+
+            return;
+
+        }
+
+
+        var remaining =
+            currentGiveaway.endTime -
+            Date.now();
+
+
+        if (remaining <= 0) {
+
+            clearInterval(countdownTimer);
+
+            endGiveaway();
+
+            return;
+
+        }
+
+
+        var total =
+            Math.floor(
+                remaining / 1000
+            );
+
+
+        var days =
+            Math.floor(
+                total / 86400
+            );
+
+
+        var hours =
+            Math.floor(
+                (total % 86400) / 3600
+            );
+
+
+        var minutes =
+            Math.floor(
+                (total % 3600) / 60
+            );
+
+
+        var seconds =
+            total % 60;
+
+
+        document
+            .getElementById("days")
+            .textContent =
+            String(days)
+                .padStart(2,"0");
+
+
+        document
+            .getElementById("hours")
+            .textContent =
+            String(hours)
+                .padStart(2,"0");
+
+
+        document
+            .getElementById("minutes")
+            .textContent =
+            String(minutes)
+                .padStart(2,"0");
+
+
+        document
+            .getElementById("seconds")
+            .textContent =
+            String(seconds)
+                .padStart(2,"0");
+
+    }
+
+
+    update();
+
+    countdownTimer =
+        setInterval(update,1000);
+
+}
+
+
+/* =====================================================
+   SAVE USERNAME
+   ===================================================== */
+
+function saveUsername() {
+
+    var username =
+        document
+            .getElementById("username")
+            .value
+            .trim();
+
+
+    var message =
+        document
+            .getElementById("usernameMessage");
+
+
+    if (!username) {
+
+        message.className =
+            "message error";
+
+        message.textContent =
+            "Enter your Roblox username.";
+
+        return;
+
+    }
+
+
+    if (username.length < 3) {
+
+        message.className =
+            "message error";
+
+        message.textContent =
+            "Username is too short.";
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        USERNAME_STORAGE,
+        username
+    );
+
+
+    document
+        .getElementById("username")
+        .disabled = true;
+
+
+    document
+        .getElementById("saveUsername")
+        .style.display = "none";
+
+
+    message.className =
+        "message";
+
+    message.textContent =
+        "Username saved: " + username;
+
+
+    updateUsernameUI();
+
+}
+
+
+/* =====================================================
+   UPDATE USERNAME UI
+   ===================================================== */
+
+function updateUsernameUI() {
+
+    var savedUsername =
+        localStorage.getItem(
+            USERNAME_STORAGE
+        );
+
+
+    if (!savedUsername) {
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("username")
+        .value =
+        savedUsername;
+
+
+    document
+        .getElementById("username")
+        .disabled = true;
+
+
+    document
+        .getElementById("saveUsernam
